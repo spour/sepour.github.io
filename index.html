@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — Researcher</title>
+<meta name="description" content="Research portfolio of Your Name — computational biology, methods, preprints, and code.">
+
+<!-- Open Graph / social cards -->
+<meta property="og:title" content="Your Name — Researcher">
+<meta property="og:description" content="Research portfolio: computational biology, methods, preprints, and code.">
+<meta property="og:type" content="website">
+
+<!-- Fonts: Fraunces (display serif, variable) + Newsreader (body serif) + JetBrains Mono (mono) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ---------- DESIGN TOKENS ---------- */
+  :root {
+    --paper: #f1ece1;          /* warm cream background */
+    --paper-dim: #e8e1d2;
+    --ink: #1a1814;
+    --ink-soft: #3d362d;
+    --ink-faded: #7a6f60;
+    --rule: #c9bfa9;
+    --accent: #9a3412;         /* burnt sienna / oxblood */
+    --accent-soft: #c2410c;
+    --highlight: #e7d9b8;
+
+    --serif-display: "Fraunces", "Times New Roman", serif;
+    --serif-body: "Newsreader", Georgia, serif;
+    --mono: "JetBrains Mono", "Courier New", monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif-body);
+    font-size: 18px;
+    line-height: 1.6;
+    font-weight: 380;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(154,52,18,0.025) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(26,24,20,0.02) 0%, transparent 50%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle noise texture overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ---------- TOP BAR ---------- */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .topbar .left { display: flex; gap: 24px; align-items: center; }
+  .topbar .dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-right: 10px;
+    vertical-align: middle;
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+  .topbar nav { display: flex; gap: 28px; }
+  .topbar nav a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .topbar nav a:hover { color: var(--accent); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: 120px 0 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+    position: relative;
+  }
+  .hero-mark {
+    position: absolute;
+    top: 60px;
+    right: 40px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faded);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  .hero h1 {
+    font-family: var(--serif-display);
+    font-weight: 380;
+    font-size: clamp(54px, 9vw, 124px);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    color: var(--accent);
+  }
+  .hero-meta {
+    font-family: var(--serif-body);
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 460px;
+    padding-bottom: 12px;
+  }
+  .hero-meta .lead::first-letter {
+    font-family: var(--serif-display);
+    font-size: 3.2em;
+    float: left;
+    line-height: 0.88;
+    padding: 6px 10px 0 0;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .hero-tags {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-faded);
+  }
+  .hero-tags span:not(:last-child)::after {
+    content: "·";
+    margin-left: 14px;
+    color: var(--rule);
+  }
+
+  /* ---------- SECTION ---------- */
+  section { padding: 80px 0; position: relative; }
+  .section-header {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 40px;
+    align-items: baseline;
+    padding-bottom: 50px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 50px;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-faded);
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-family: var(--serif-display);
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 350;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-variation-settings: "SOFT" 30;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--accent);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .project {
+    display: grid;
+    grid-template-columns: 100px 1fr 280px;
+    gap: 40px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+    transition: padding-left 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s;
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+  }
+  .project:hover {
+    padding-left: 20px;
+    background: linear-gradient(90deg, var(--paper-dim) 0%, transparent 80%);
+  }
+  .project::before {
+    content: "→";
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    transform: translateY(-50%) translateX(-30px);
+    color: var(--accent);
+    opacity: 0;
+    transition: all 0.3s;
+    font-size: 24px;
+  }
+  .project:hover::before {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+  .project-year {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-faded);
+    letter-spacing: 0.06em;
+    padding-top: 8px;
+  }
+  .project-main h3 {
+    font-family: var(--serif-display);
+    font-weight: 380;
+    font-size: 32px;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    font-variation-settings: "SOFT" 30;
+  }
+  .project-main h3 em {
+    font-style: italic;
+    color: var(--accent-soft);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+  .project-description {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 580px;
+    margin-top: 10px;
+  }
+  .project-meta {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faded);
+    padding-top: 14px;
+  }
+  .project-meta .tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    margin-left: 6px;
+    margin-bottom: 6px;
+    color: var(--ink-soft);
+    transition: all 0.2s;
+  }
+  .project:hover .project-meta .tag {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ---------- PUBLICATIONS ---------- */
+  .pub-list { display: flex; flex-direction: column; gap: 32px; }
+  .pub {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .pub:last-child { border-bottom: none; }
+  .pub-status {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .pub-status.preprint { color: var(--accent); }
+  .pub-status.preprint::before {
+    content: "● ";
+    font-size: 14px;
+  }
+  .pub-status.published { color: var(--ink-faded); }
+  .pub-status.in-prep { color: var(--ink-faded); font-style: italic; }
+  .pub-content h4 {
+    font-family: var(--serif-display);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+    font-variation-settings: "SOFT" 40;
+  }
+  .pub-authors {
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+  }
+  .pub-authors .me {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
+  }
+  .pub-venue {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-faded);
+  }
+  .pub-venue em { font-style: italic; color: var(--ink-soft); }
+  .pub-links {
+    margin-top: 10px;
+    display: flex;
+    gap: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .pub-links a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 1px;
+    transition: opacity 0.2s;
+  }
+  .pub-links a:hover { opacity: 0.6; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-text { font-size: 19px; line-height: 1.7; color: var(--ink-soft); }
+  .about-text p + p { margin-top: 1.2em; }
+  .about-text strong { color: var(--ink); font-weight: 600; }
+  .about-side {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .about-side dt {
+    color: var(--ink-faded);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 18px;
+    margin-bottom: 4px;
+  }
+  .about-side dt:first-child { margin-top: 0; }
+  .about-side dd { color: var(--ink); }
+  .about-side dd a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .about-side dd a:hover { border-bottom-color: var(--accent); }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    margin-top: 120px;
+    padding: 50px 0 40px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faded);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  footer .colophon { max-width: 460px; line-height: 1.7; text-transform: none; letter-spacing: 0; font-family: var(--serif-body); font-size: 14px; color: var(--ink-soft); }
+  footer .colophon em { color: var(--accent); font-style: italic; }
+
+  /* ---------- ANIMATIONS ON LOAD ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: reveal 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+  @keyframes reveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px) {
+    .container { padding: 0 24px; }
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 70px 0 60px; }
+    .hero-mark { display: none; }
+    .section-header { grid-template-columns: 1fr; gap: 12px; }
+    .section-num { font-size: 11px; }
+    .project { grid-template-columns: 60px 1fr; gap: 16px; }
+    .project-meta { grid-column: 1 / -1; text-align: left; padding-top: 0; }
+    .project:hover { padding-left: 8px; }
+    .pub { grid-template-columns: 1fr; gap: 8px; }
+    .about-grid { grid-template-columns: 1fr; gap: 50px; }
+    footer { flex-direction: column; gap: 24px; align-items: flex-start; }
+    .topbar nav { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- TOP BAR -->
+  <header class="topbar reveal">
+    <div class="left">
+      <span><span class="dot"></span>Available for collaboration</span>
+    </div>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#writing">Writing</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-mark">No. 001 — Portfolio Edition</div>
+    <h1 class="reveal d1">
+      Building tools<br>
+      to read the<br>
+      <em>living</em> cell.
+    </h1>
+    <div class="hero-meta reveal d2">
+      <p class="lead">
+        I'm <strong style="color:var(--ink);">Your Name</strong>, a researcher working at the
+        intersection of computational biology and machine learning. I build methods, ship code,
+        and occasionally write things down.
+      </p>
+      <div class="hero-tags">
+        <span>Single-cell genomics</span>
+        <span>Deep learning</span>
+        <span>Statistical methods</span>
+        <span>Open source</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="section-header">
+      <div class="section-num">§ 01 / SELECTED WORK</div>
+      <h2 class="section-title">Things I've <em>built</em> &amp; shipped.</h2>
+    </div>
+
+    <div class="projects">
+
+      <a class="project" href="https://github.com/yourname/project-one" target="_blank" rel="noopener">
+        <div class="project-year">2026</div>
+        <div class="project-main">
+          <h3>Project <em>Andromeda</em></h3>
+          <div class="project-description">
+            A scalable framework for inferring gene regulatory networks from
+            multi-modal single-cell data. Outperforms prior methods on benchmark
+            datasets while running ~10× faster.
+          </div>
+        </div>
+        <div class="project-meta">
+          <div class="tag">Python</div>
+          <div class="tag">PyTorch</div>
+          <div class="tag">scRNA-seq</div>
+        </div>
+      </a>
+
+      <a class="project" href="https://github.com/yourname/project-two" target="_blank" rel="noopener">
+        <div class="project-year">2025</div>
+        <div class="project-main">
+          <h3>Cellophane</h3>
+          <div class="project-description">
+            Lightweight Python library for visualizing cell-state trajectories.
+            Designed for notebooks, with publication-ready output by default.
+          </div>
+        </div>
+        <div class="project-meta">
+          <div class="tag">Library</div>
+          <div class="tag">Viz</div>
+        </div>
+      </a>
+
+      <a class="project" href="https://github.com/yourname/project-three" target="_blank" rel="noopener">
+        <div class="project-year">2025</div>
+        <div class="project-main">
+          <h3>Benchmarking <em>foundation</em> models for biology</h3>
+          <div class="project-description">
+            A reproducible evaluation suite for biological foundation models across
+            zero-shot and fine-tuning regimes. Built to be extended.
+          </div>
+        </div>
+        <div class="project-meta">
+          <div class="tag">Benchmark</div>
+          <div class="tag">LLM</div>
+        </div>
+      </a>
+
+      <a class="project" href="https://github.com/yourname/project-four" target="_blank" rel="noopener">
+        <div class="project-year">2024</div>
+        <div class="project-main">
+          <h3>Notes on probabilistic PCA</h3>
+          <div class="project-description">
+            A short, opinionated write-up on the variants of PCA used in modern
+            single-cell pipelines — and where they quietly break.
+          </div>
+        </div>
+        <div class="project-meta">
+          <div class="tag">Essay</div>
+          <div class="tag">Methods</div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- WRITING / PREPRINTS -->
+  <section id="writing">
+    <div class="section-header">
+      <div class="section-num">§ 02 / WRITING &amp; PREPRINTS</div>
+      <h2 class="section-title">Papers, <em>preprints</em>, drafts.</h2>
+    </div>
+
+    <div class="pub-list">
+
+      <article class="pub">
+        <div class="pub-status preprint">bioRxiv · 2026</div>
+        <div class="pub-content">
+          <h4>A scalable framework for inferring gene regulatory networks from multi-modal single-cell data</h4>
+          <div class="pub-authors">
+            <span class="me">Your Name</span>, A. Collaborator, B. Senior Author
+          </div>
+          <div class="pub-venue">Preprint · <em>bioRxiv</em> · doi: 10.1101/2026.XX.XXXXXX</div>
+          <div class="pub-links">
+            <a href="#">PDF</a>
+            <a href="#">bioRxiv</a>
+            <a href="#">Code</a>
+            <a href="#">Bibtex</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div class="pub-status published">Nature Methods · 2025</div>
+        <div class="pub-content">
+          <h4>Title of your published paper goes here, set in elegant editorial type</h4>
+          <div class="pub-authors">
+            <span class="me">Your Name</span>, C. Coauthor, D. Coauthor, E. Senior Author
+          </div>
+          <div class="pub-venue"><em>Nature Methods</em>, 22(4), 451–460 · 2025</div>
+          <div class="pub-links">
+            <a href="#">PDF</a>
+            <a href="#">DOI</a>
+            <a href="#">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub">
+        <div class="pub-status in-prep">In preparation</div>
+        <div class="pub-content">
+          <h4>Working title: rethinking variance stabilization for sparse count data</h4>
+          <div class="pub-authors">
+            <span class="me">Your Name</span>, F. Collaborator
+          </div>
+          <div class="pub-venue">Target: <em>bioRxiv</em> · Q3 2026</div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header">
+      <div class="section-num">§ 03 / ABOUT</div>
+      <h2 class="section-title">A bit <em>more</em> context.</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm a <strong>PhD candidate / postdoc / researcher</strong> at [Your Institution],
+          working with [Advisor / Group]. My research sits at the intersection of
+          <strong>computational biology</strong> and <strong>machine learning</strong> — I'm
+          interested in how we can build statistical and learning methods that actually respect
+          the structure of biological data.
+        </p>
+        <p>
+          Before this, I trained in [previous field / institution]. I've been lucky to spend
+          time at [internship / lab / collaborator] and to contribute to a handful of open-source
+          projects along the way.
+        </p>
+        <p>
+          When I'm not at a terminal, I'm usually [hobby], [other hobby], or trying to read
+          something that isn't a paper.
+        </p>
+      </div>
+
+      <aside class="about-side" id="contact">
+        <dl>
+          <dt>Currently</dt>
+          <dd>[Your Institution]</dd>
+
+          <dt>Email</dt>
+          <dd><a href="mailto:you@university.edu">you@university.edu</a></dd>
+
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/yourname" target="_blank" rel="noopener">@yourname</a></dd>
+
+          <dt>Scholar</dt>
+          <dd><a href="#" target="_blank" rel="noopener">Google Scholar →</a></dd>
+
+          <dt>ORCID</dt>
+          <dd><a href="#" target="_blank" rel="noopener">0000-0000-0000-0000</a></dd>
+
+          <dt>CV</dt>
+          <dd><a href="cv.pdf" target="_blank" rel="noopener">Download (PDF) →</a></dd>
+
+          <dt>Mastodon / Bluesky / X</dt>
+          <dd><a href="#" target="_blank" rel="noopener">@yourhandle</a></dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="colophon">
+      Set in <em>Fraunces</em> &amp; <em>Newsreader</em>. Built by hand, hosted on GitHub Pages.
+      Last revised May 2026.
+    </div>
+    <div>© Your Name · MMXXVI</div>
+  </footer>
+
+</div>
+
+<script>
+  // Lightweight scroll-reveal for sections
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = 1;
+        e.target.style.transform = "translateY(0)";
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll("section").forEach(s => {
+    s.style.opacity = 0;
+    s.style.transform = "translateY(30px)";
+    s.style.transition = "opacity 1s cubic-bezier(0.2,0.8,0.2,1), transform 1s cubic-bezier(0.2,0.8,0.2,1)";
+    obs.observe(s);
+  });
+</script>
+</body>
+</html>
